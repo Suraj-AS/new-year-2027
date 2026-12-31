@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#05070d">
+  <meta name="description" content="A little New Year surprise, made just for you.">
+  <title>Happy New Year, Yojana — 2027</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d1170'/%3E%3Cpath d='M32 53C29 50 8 36 8 22 8 13.5 14.3 8.5 21.2 8.5 26 8.5 29.6 11.2 32 15 34.4 11.2 38 8.5 42.8 8.5 49.7 8.5 56 13.5 56 22 56 36 35 50 32 53Z' fill='%23f6c95a'/%3E%3C/svg%3E">
+
+  <!-- Fonts: Poppins (clean sans) + Playfair Display (gold italic serif) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+  <!-- Reusable heart shape -->
+  <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="heart-shape" viewBox="0 0 64 58">
+        <path d="M32 54.5C29.2 51.6 4 35.8 4 18.6 4 8.2 11.7 2.5 20.2 2.5 26 2.5 30.2 5.5 32 10.1 33.8 5.5 38 2.5 43.8 2.5 52.3 2.5 60 8.2 60 18.6 60 35.8 34.8 51.6 32 54.5Z"/>
+      </symbol>
+      <symbol id="arrow-right" viewBox="0 0 24 24">
+        <path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="arrow-down" viewBox="0 0 24 24">
+        <path d="M12 4v15M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- Night sky -->
+  <div class="sky" aria-hidden="true"></div>
+  <canvas id="starfield" aria-hidden="true"></canvas>
+  <canvas id="fireworks" aria-hidden="true"></canvas>
+
+  <main>
+
+    <!-- ============================================================
+         01 · HERO
+         ✏️ Names are controlled from SETTINGS at the top of script.js
+         (or edit the sample text "Yojana" / "Fav Person" below).
+         ============================================================ -->
+    <section class="scene hero" id="hero" data-reveal-scene aria-labelledby="hero-title">
+      <div class="aura aura--hero" aria-hidden="true"></div>
+
+      <!-- Tiny floating sky lanterns in the background -->
+      <div class="lantern-field" aria-hidden="true">
+        <i style="--x:7%;  --s:.72; --d:21s; --delay:-3s;  --drift:26px"></i>
+        <i style="--x:17%; --s:.42; --d:26s; --delay:-14s; --drift:-18px"></i>
+        <i style="--x:28%; --s:.34; --d:24s; --delay:-8s;  --drift:16px"></i>
+        <i style="--x:64%; --s:.40; --d:27s; --delay:-19s; --drift:-22px"></i>
+        <i style="--x:78%; --s:.56; --d:22s; --delay:-6s;  --drift:20px"></i>
+        <i style="--x:91%; --s:.84; --d:25s; --delay:-11s; --drift:-14px"></i>
+        <i style="--x:53%; --s:.30; --d:20s; --delay:-1s;  --drift:12px"></i>
+      </div>
+
+      <div class="scene__inner hero__inner">
+        <p class="eyebrow reveal" style="--delay:.05s">From <span class="upper" data-bind="sender">Fav Person</span></p>
+
+        <h1 class="hero__title" id="hero-title">
+          <span class="hero__line reveal" style="--delay:.16s">Happy New Year,</span>
+          <span class="hero__name script gold-text lower reveal" style="--delay:.32s" data-template="{name}">Yojana</span>
+        </h1>
+
+        <p class="hero__tagline reveal" style="--delay:.55s" data-typewriter>Despite all the challenges we had, my <span data-bind="year">2027</span> starts with you.</p>
+
+        <button class="btn hero__btn" type="button" data-scroll="#lantern">
+          <span>Tap to give me a kiss</span>
+          <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         02 · LANTERN
+         ============================================================ -->
+    <section class="scene lantern-scene" id="lantern" data-reveal-scene aria-labelledby="lantern-title">
+      <div class="aura aura--lantern" aria-hidden="true"></div>
+
+      <div class="scene__inner lantern-scene__inner">
+        <h2 class="lantern-scene__title reveal" id="lantern-title">To 2027</h2>
+
+        <div class="lantern-float reveal" style="--delay:.18s">
+          <div class="lantern-glow" aria-hidden="true"></div>
+          <div class="lantern" role="img" aria-label="A glowing golden sky lantern with a heart on it">
+            <div class="lantern__body">
+              <svg class="lantern__heart" viewBox="0 0 64 58" aria-hidden="true">
+                <defs>
+                  <linearGradient id="lantern-heart" x1="0" y1="0" x2=".65" y2="1">
+                    <stop offset="0" stop-color="#ffb43f"/>
+                    <stop offset=".52" stop-color="#ff8031"/>
+                    <stop offset="1" stop-color="#e63a2c"/>
+                  </linearGradient>
+                </defs>
+                <path d="M32 54.5C29.2 51.6 4 35.8 4 18.6 4 8.2 11.7 2.5 20.2 2.5 26 2.5 30.2 5.5 32 10.1 33.8 5.5 38 2.5 43.8 2.5 52.3 2.5 60 8.2 60 18.6 60 35.8 34.8 51.6 32 54.5Z" fill="url(#lantern-heart)"/>
+                <ellipse cx="20.5" cy="17.5" rx="8" ry="3.6" fill="#fff" opacity=".38" transform="rotate(-32 20.5 17.5)"/>
+              </svg>
+              <span class="lantern__speck lantern__speck--1" aria-hidden="true">✦</span>
+              <span class="lantern__speck lantern__speck--2" aria-hidden="true">✦</span>
+              <span class="lantern__speck lantern__speck--3" aria-hidden="true">•</span>
+              <span class="lantern__speck lantern__speck--4" aria-hidden="true">•</span>
+            </div>
+            <div class="lantern__rim"></div>
+          </div>
+        </div>
+      </div>
+
+      <p class="scroll-cue reveal" style="--delay:.7s" aria-hidden="true">scroll <svg class="icon"><use href="#arrow-down"/></svg></p>
+    </section>
+
+    <!-- ============================================================
+         03 · THE NOTE
+         ✏️ Edit the note text freely below.
+         ============================================================ -->
+    <section class="scene note" id="note" data-reveal-scene aria-labelledby="note-title">
+      <div class="aura aura--note" aria-hidden="true"></div>
+
+      <div class="scene__inner note__inner">
+        <div class="note-card">
+          <h2 class="note__title reveal" id="note-title">I love you my sweetheart</h2>
+
+          <p class="note__text reveal" style="--delay:.14s"><span data-bind="name">Yojana</span>, you honestly made my <span data-bind="prevYear">2026</span>.</p>
+          <p class="note__text reveal" style="--delay:.26s">Falling in love with you was the highlight of my whole year, and we've got so much to look forward to.</p>
+          <p class="note__text reveal" style="--delay:.38s">All I want in <span data-bind="year">2027</span> is more of you - all of you - right here next to me.</p>
+
+          <p class="note__sign script gold-text reveal" style="--delay:.52s" data-template="— {sender}">— Fav Person</p>
+
+          <p class="note__ps reveal" style="--delay:.65s">P.S. A few more scrolls, hehe.</p>
+        </div>
+
+        <div class="note__cta reveal" style="--delay:.82s">
+          <button class="btn" type="button" data-scroll="#wishes">
+            <span>Tap if you love me</span>
+            <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         04 · THREE WISHES (firecrackers launch on scroll)
+         ✏️ Edit the three wish titles below.
+         ============================================================ -->
+    <section class="scene wishes" id="wishes" data-reveal-scene aria-labelledby="wishes-title">
+      <div class="aura aura--wishes" aria-hidden="true"></div>
+
+      <div class="scene__inner wishes__inner">
+        <div class="wish-copy" id="wishes-title" aria-live="polite">
+          <p class="wish-title" data-wish="0">Stay blessed (you already kinda are)</p>
+          <p class="wish-title" data-wish="1">Be happy in everything you do</p>
+          <p class="wish-title" data-wish="2">Marry me soon (ab bolegi "mai to ready hu")</p>
+        </div>
+
+        <div class="wish-stage">
+          <div class="wish-spark wish-spark--1" aria-hidden="true"></div>
+          <div class="wish-spark wish-spark--2" aria-hidden="true"></div>
+          <div class="wish-spark wish-spark--3" aria-hidden="true"></div>
+
+          <svg class="wish-art" viewBox="0 0 460 560" role="img" aria-label="Three colourful fireworks tied together with a golden bow">
+            <defs>
+              <linearGradient id="rk-red" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#ff7f9a"/><stop offset=".45" stop-color="#ee3562"/><stop offset="1" stop-color="#bf1b49"/>
+              </linearGradient>
+              <linearGradient id="rk-red-cone" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#ff8aa0"/><stop offset=".55" stop-color="#f04873"/><stop offset="1" stop-color="#d02254"/>
+              </linearGradient>
+              <linearGradient id="rk-purple" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#c38aff"/><stop offset=".45" stop-color="#9752ef"/><stop offset="1" stop-color="#6c29c8"/>
+              </linearGradient>
+              <linearGradient id="rk-purple-cone" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#cf9bff"/><stop offset=".55" stop-color="#a45ffa"/><stop offset="1" stop-color="#7c36dc"/>
+              </linearGradient>
+              <linearGradient id="gold-band" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#fff4b3"/><stop offset=".5" stop-color="#f7ca50"/><stop offset="1" stop-color="#d89a26"/>
+              </linearGradient>
+              <linearGradient id="gold-bow" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#ffe995"/><stop offset=".55" stop-color="#f8c94c"/><stop offset="1" stop-color="#e0a22c"/>
+              </linearGradient>
+              <linearGradient id="rk-stripe-base" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#a96aff"/><stop offset=".5" stop-color="#8540e4"/><stop offset="1" stop-color="#6726c6"/>
+              </linearGradient>
+              <pattern id="rk-stripes" width="19" height="19" patternUnits="userSpaceOnUse" patternTransform="rotate(36)">
+                <rect width="19" height="19" fill="#8a44e4"/>
+                <rect width="8.5" height="19" fill="#f9d364"/>
+              </pattern>
+              <clipPath id="rk-body-clip">
+                <rect x="-17" y="-112" width="34" height="112" rx="6"/>
+              </clipPath>
+            </defs>
+
+            <!-- Strings -->
+            <g class="rocket-strings" fill="none" stroke-linecap="round">
+              <path class="rocket-string rocket-string--0" d="M142 360 L222 468" stroke="#704412" stroke-width="5" opacity=".5"/>
+              <path class="rocket-string rocket-string--0" d="M142 360 L222 468" stroke="#f8d070" stroke-width="2.5" stroke-dasharray="5 4"/>
+              <path class="rocket-string rocket-string--1" d="M231 350 L230 468" stroke="#704412" stroke-width="5" opacity=".5"/>
+              <path class="rocket-string rocket-string--1" d="M231 350 L230 468" stroke="#f8d070" stroke-width="2.5" stroke-dasharray="5 4"/>
+              <path class="rocket-string rocket-string--2" d="M320 352 L238 468" stroke="#704412" stroke-width="5" opacity=".5"/>
+              <path class="rocket-string rocket-string--2" d="M320 352 L238 468" stroke="#f8d070" stroke-width="2.5" stroke-dasharray="5 4"/>
+            </g>
+
+            <!-- 1 · Purple rocket (peace & love) -->
+            <g transform="translate(142 360) rotate(-27)">
+              <g class="rocket rocket--peace">
+                <path d="M-19 -112 L19 -112 L0 -157 Z" fill="url(#rk-purple-cone)" stroke="#7030c9" stroke-width="1.5" stroke-linejoin="round"/>
+                <rect x="-17" y="-112" width="34" height="112" rx="6" fill="url(#rk-purple)"/>
+                <g clip-path="url(#rk-body-clip)">
+                  <rect x="-12" y="-106" width="6.5" height="90" rx="3.2" fill="#fff" opacity=".22"/>
+                  <path d="M7 -78 l3.2 7.4 7.4 3.2 -7.4 3.2 -3.2 7.4 -3.2 -7.4 -7.4 -3.2 7.4 -3.2z" fill="#ffe28a" opacity=".95"/>
+                  <circle cx="-2" cy="-44" r="2.6" fill="#ffe28a"/>
+                  <circle cx="8" cy="-28" r="2" fill="#ffe28a" opacity=".8"/>
+                  <path d="M-4 -62 l1.8 4 4 1.8 -4 1.8 -1.8 4 -1.8 -4 -4 -1.8 4 -1.8z" fill="#fff3c4" opacity=".8"/>
+                </g>
+                <rect x="-21" y="-123" width="42" height="13" rx="5" fill="url(#gold-band)" stroke="#b47a1c" stroke-width="1.5"/>
+                <rect x="-19" y="-15" width="38" height="14" rx="5" fill="url(#gold-band)" stroke="#b47a1c" stroke-width="1.5"/>
+              </g>
+            </g>
+
+            <!-- 2 · Red rocket (success) -->
+            <g transform="translate(231 350)">
+              <g class="rocket rocket--success">
+                <path d="M-19 -112 L19 -112 L0 -157 Z" fill="url(#rk-red-cone)" stroke="#b21a46" stroke-width="1.5" stroke-linejoin="round"/>
+                <rect x="-17" y="-112" width="34" height="112" rx="6" fill="url(#rk-red)"/>
+                <g clip-path="url(#rk-body-clip)">
+                  <rect x="-12" y="-106" width="6.5" height="90" rx="3.2" fill="#fff" opacity=".22"/>
+                  <path d="M0 -83 l4.4 10.2 10.2 4.4 -10.2 4.4 -4.4 10.2 -4.4 -10.2 -10.2 -4.4 10.2 -4.4z" fill="#ffe794"/>
+                  <path d="M0 -86 l2.8 6.6 6.6 2.8 -6.6 2.8 -2.8 6.6 -2.8 -6.6 -6.6 -2.8 6.6 -2.8z" fill="#fff8d8" opacity=".9"/>
+                  <circle cx="6" cy="-38" r="3" fill="#ffe28a"/>
+                  <circle cx="-4" cy="-27" r="2" fill="#ffe28a" opacity=".8"/>
+                </g>
+                <rect x="-21" y="-123" width="42" height="13" rx="5" fill="url(#gold-band)" stroke="#b47a1c" stroke-width="1.5"/>
+                <rect x="-19" y="-15" width="38" height="14" rx="5" fill="url(#gold-band)" stroke="#b47a1c" stroke-width="1.5"/>
+              </g>
+            </g>
+
+            <!-- 3 · Striped rocket (joy) -->
+            <g transform="translate(320 352) rotate(24)">
+              <g class="rocket rocket--joy">
+                <path d="M-19 -112 L19 -112 L0 -155 Z" fill="url(#rk-purple-cone)" stroke="#7030c9" stroke-width="1.5" stroke-linejoin="round"/>
+                <rect x="-17" y="-112" width="34" height="112" rx="6" fill="url(#rk-stripes)"/>
+                <g clip-path="url(#rk-body-clip)">
+                  <rect x="-12" y="-106" width="6.5" height="90" rx="3.2" fill="#fff" opacity=".25"/>
+                  <path d="M4 -74 l3 6.8 6.8 3 -6.8 3 -3 6.8 -3 -6.8 -6.8 -3 6.8 -3z" fill="#fff4c9" opacity=".95"/>
+                  <circle cx="-1" cy="-36" r="2.4" fill="#fff4c9" opacity=".85"/>
+                </g>
+                <rect x="-21" y="-122" width="42" height="13" rx="5" fill="url(#gold-band)" stroke="#b47a1c" stroke-width="1.5"/>
+                <rect x="-19" y="-15" width="38" height="14" rx="5" fill="url(#gold-band)" stroke="#b47a1c" stroke-width="1.5"/>
+              </g>
+            </g>
+
+            <!-- Golden bow -->
+            <g transform="translate(230 478)">
+              <g class="rocket-bow">
+                <path d="M-4 7 C -18 24 -34 36 -52 42 C -38 44 -22 36 -7 18 Z" fill="url(#gold-bow)" stroke="#b47a1c" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M4 7 C 18 24 34 36 52 42 C 38 44 22 36 7 18 Z" fill="url(#gold-bow)" stroke="#b47a1c" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M0 0 C -22 -32 -64 -34 -70 -10 C -75 12 -40 26 -2 8 Z" fill="url(#gold-bow)" stroke="#b47a1c" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M0 0 C 22 -32 64 -34 70 -10 C 75 12 40 26 2 8 Z" fill="url(#gold-bow)" stroke="#b47a1c" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M-47 -13 C -35 -17 -18 -10 -8 -2" fill="none" stroke="#c48b22" stroke-width="2.5" opacity=".65" stroke-linecap="round"/>
+                <path d="M47 -13 C 35 -17 18 -10 8 -2" fill="none" stroke="#c48b22" stroke-width="2.5" opacity=".65" stroke-linecap="round"/>
+                <ellipse cx="0" cy="3" rx="11" ry="13" fill="url(#gold-bow)" stroke="#b47a1c" stroke-width="2"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         05 · PROMISES
+         ✏️ Edit the three promise cards inside .promise-stage below.
+         ============================================================ -->
+    <section class="scene promises" id="promises" data-reveal-scene aria-labelledby="promises-title">
+      <div class="aura aura--promises" aria-hidden="true"></div>
+
+      <div class="scene__inner promises__inner">
+        <p class="eyebrow eyebrow--center reveal">My promises to you</p>
+        <h2 class="section-title promises__title reveal" id="promises-title" style="--delay:.12s">
+          I promise you
+          <span class="script gold-text" data-template="in {year}">in 2027</span>
+        </h2>
+
+        <div class="promise-stage reveal" style="--delay:.3s">
+          <article class="promise-card is-active" data-promise="0">
+            <svg class="promise-card__heart" viewBox="0 0 64 58" aria-hidden="true"><use href="#heart-shape"/></svg>
+            <p class="promise-card__text">I will choose you, <br>every day</p>
+            <p class="promise-card__dots" aria-hidden="true">· &nbsp;✦&nbsp; ·</p>
+          </article>
+          <article class="promise-card" data-promise="1">
+            <svg class="promise-card__heart" viewBox="0 0 64 58" aria-hidden="true"><use href="#heart-shape"/></svg>
+            <p class="promise-card__text">I will hold your <br>hand, always</p>
+            <p class="promise-card__dots" aria-hidden="true">· &nbsp;✦&nbsp; ·</p>
+          </article>
+          <article class="promise-card" data-promise="2">
+            <svg class="promise-card__heart" viewBox="0 0 64 58" aria-hidden="true"><use href="#heart-shape"/></svg>
+            <p class="promise-card__text">I will always stand by <br>your side</p>
+            <p class="promise-card__dots" aria-hidden="true">· &nbsp;✦&nbsp; ·</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         06 · THE TOAST
+         ✏️ Name and years are filled from SETTINGS in script.js.
+         ============================================================ -->
+    <section class="scene toast" id="toast" data-reveal-scene aria-labelledby="toast-title">
+      <div class="aura aura--toast" aria-hidden="true"></div>
+
+      <div class="scene__inner toast__inner">
+        <div class="toast__grid">
+          <div class="toast__copy">
+            <h2 class="toast__title" id="toast-title">
+              <span class="toast__title-top reveal">My first toast of <span data-bind="year">2027</span></span>
+              <span class="toast__title-gold script gold-text lower reveal" style="--delay:.14s" data-template="is to you, Babylove.">is to you, Babylove.</span>
+            </h2>
+            <p class="toast__sub reveal" style="--delay:.3s">And to every dream<br> I have for us in <span data-bind="year">2027</span>.</p>
+          </div>
+
+          <div class="toast__art reveal" style="--delay:.22s" aria-hidden="true">
+            <div class="spark-ring spark-ring--1"></div>
+            <div class="spark-ring spark-ring--2"></div>
+            <svg class="glasses-art" viewBox="0 0 400 380">
+              <defs>
+                <linearGradient id="champagne" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#fff7c4"/>
+                  <stop offset=".35" stop-color="#ffe37a"/>
+                  <stop offset=".75" stop-color="#f6c63f"/>
+                  <stop offset="1" stop-color="#eab02a"/>
+                </linearGradient>
+                <linearGradient id="glass-shine" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#fff" stop-opacity=".6"/>
+                  <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+                </linearGradient>
+                <clipPath id="flute-bowl">
+                  <path d="M26 16 L94 16 C94 82 78 148 62 176 C46 148 30 82 30 16 Z"/>
+                </clipPath>
+                <g id="flute">
+                  <!-- base + stem -->
+                  <ellipse cx="60" cy="318" rx="45" ry="10" fill="#d9c8ff" opacity=".5"/>
+                  <ellipse cx="60" cy="314" rx="37" ry="7" fill="#f4edff" opacity=".55"/>
+                  <path d="M60 172 L60 314" stroke="#e4d5ff" stroke-width="3.5" stroke-linecap="round" opacity=".88"/>
+                  <path d="M58.3 176 L58.3 312" stroke="#fff" stroke-width="1.2" opacity=".45"/>
+                  <!-- liquid -->
+                  <g clip-path="url(#flute-bowl)">
+                    <rect x="20" y="58" width="80" height="130" fill="url(#champagne)"/>
+                    <ellipse cx="60" cy="58" rx="40" ry="7" fill="#fff9d6" opacity=".85"/>
+                    <ellipse cx="60" cy="60" rx="40" ry="5" fill="#f5d35a" opacity=".5"/>
+                    <rect x="34" y="62" width="9" height="112" fill="url(#glass-shine)" opacity=".45"/>
+                    <g class="bubbles" fill="#fff8d8">
+                      <circle class="bubble bubble--1" cx="46" cy="120" r="2.6" opacity=".75"/>
+                      <circle class="bubble bubble--2" cx="69" cy="104" r="2" opacity=".7"/>
+                      <circle class="bubble bubble--3" cx="58" cy="138" r="1.7" opacity=".65"/>
+                      <circle class="bubble bubble--4" cx="75" cy="128" r="1.5" opacity=".6"/>
+                    </g>
+                  </g>
+                  <!-- glass -->
+                  <path d="M26 16 L94 16 C94 82 78 148 62 176 C46 148 30 82 30 16 Z" fill="#fff" fill-opacity=".05" stroke="#eadfff" stroke-width="3.2" stroke-linejoin="round"/>
+                  <path d="M27 16 H93" stroke="#fff" stroke-width="2.2" opacity=".75" stroke-linecap="round"/>
+                  <path d="M33 30 C34 72 42 118 51 148" fill="none" stroke="#fff" stroke-width="4" opacity=".32" stroke-linecap="round"/>
+                  <path d="M88 30 C88 66 82 102 74 133" fill="none" stroke="#fff" stroke-width="1.6" opacity=".3" stroke-linecap="round"/>
+                </g>
+              </defs>
+
+              <!-- Left glass -->
+              <g transform="translate(80 30)">
+                <g class="glass glass--left">
+                  <use href="#flute"/>
+                </g>
+              </g>
+              <!-- Right glass -->
+              <g transform="translate(200 12)">
+                <g class="glass glass--right">
+                  <use href="#flute"/>
+                </g>
+              </g>
+              <!-- clink sparkles -->
+              <g class="clink-stars" fill="#ffe7a6">
+                <path d="M200 10 l5 12 12 5 -12 5 -5 12 -5 -12 -12 -5 12 -5z" opacity=".95"/>
+                <path d="M173 48 l2.6 6.4 6.4 2.6 -6.4 2.6 -2.6 6.4 -2.6 -6.4 -6.4 -2.6 6.4 -2.6z" opacity=".8"/>
+                <path d="M232 44 l2.2 5.4 5.4 2.2 -5.4 2.2 -2.2 5.4 -2.2 -5.4 -5.4 -2.2 5.4 -2.2z" opacity=".75"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <div class="toast__cta reveal" style="--delay:.45s">
+          <button class="btn" type="button" data-scroll="#memories">
+            <span>What I’m manifesting</span>
+            <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         07 · MEMORIES (scroll-driven polaroid gallery)
+         📷 PHOTOS: replace photos/photo-1.jpg, photo-2.jpg, photo-3.jpg
+            OR change the paths in SETTINGS.photos in script.js.
+         ============================================================ -->
+    <section class="memories" id="memories" aria-labelledby="memories-title">
+      <div class="memories__sticky" data-reveal-scene>
+        <div class="aura aura--memories" aria-hidden="true"></div>
+
+        <div class="memories__inner">
+          <header class="memories__head">
+            <p class="eyebrow eyebrow--center reveal">I’m manifesting</p>
+            <h2 class="section-title memories__title reveal" id="memories-title" style="--delay:.1s">
+              More of these, <span class="script gold-text" data-template="in {year}">in 2027</span>
+            </h2>
+          </header>
+
+          <div class="memory-stage" id="memory-stage">
+            <!-- glowing lantern + hanging heart -->
+            <div class="memory-lantern" aria-hidden="true">
+              <div class="memory-lantern__glow"></div>
+              <div class="lantern-card">
+                <span class="lantern-card__heart">
+                  <svg viewBox="0 0 64 58"><path d="M32 54.5C29.2 51.6 4 35.8 4 18.6 4 8.2 11.7 2.5 20.2 2.5 26 2.5 30.2 5.5 32 10.1 33.8 5.5 38 2.5 43.8 2.5 52.3 2.5 60 8.2 60 18.6 60 35.8 34.8 51.6 32 54.5Z" fill="url(#lantern-heart)"/><ellipse cx="20.5" cy="17.5" rx="8" ry="3.6" fill="#fff" opacity=".38" transform="rotate(-32 20.5 17.5)"/></svg>
+                </span>
+                <span class="lantern-card__speck" style="--x:20%;--y:22%">✦</span>
+                <span class="lantern-card__speck" style="--x:78%;--y:30%;--s:.7">✦</span>
+                <span class="lantern-card__speck" style="--x:66%;--y:76%;--s:.6">•</span>
+                <span class="lantern-card__speck" style="--x:28%;--y:70%;--s:.8">•</span>
+              </div>
+              <span class="memory-lantern__thread"></span>
+              <svg class="memory-lantern__hang" viewBox="0 0 64 58"><use href="#heart-shape"/></svg>
+            </div>
+
+            <!-- Polaroid 1 -->
+            <figure class="polaroid" data-polaroid="0">
+              <div class="polaroid__photo">
+                <img src="photos/photo-1.jpg" data-photo="0" alt="A favourite memory together" draggable="false">
+                <div class="polaroid__fallback" aria-hidden="true"><span>Add</span><strong>photo-1.jpg</strong></div>
+              </div>
+            </figure>
+
+            <!-- Polaroid 2 -->
+            <figure class="polaroid" data-polaroid="1">
+              <div class="polaroid__photo">
+                <img src="photos/photo-2.jpg" data-photo="1" alt="A favourite memory together" draggable="false">
+                <div class="polaroid__fallback" aria-hidden="true"><span>Add</span><strong>photo-2.jpg</strong></div>
+              </div>
+            </figure>
+
+            <!-- Polaroid 3 -->
+            <figure class="polaroid" data-polaroid="2">
+              <div class="polaroid__photo">
+                <img src="photos/photo-3.jpg" data-photo="2" alt="A favourite memory together" draggable="false">
+                <div class="polaroid__fallback" aria-hidden="true"><span>Add</span><strong>photo-3.jpg</strong></div>
+              </div>
+            </figure>
+          </div>
+
+          <p class="memories__hint" aria-hidden="true">keep scrolling to see our little moments <svg class="icon"><use href="#arrow-down"/></svg></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         08 · FINALE
+         ✏️ Year / names are filled from SETTINGS. Edit the words below.
+         ============================================================ -->
+    <section class="scene finale" id="finale" data-reveal-scene aria-labelledby="finale-title">
+      <div class="aura aura--finale" aria-hidden="true"></div>
+
+      <div class="scene__inner finale__inner">
+
+        <!-- Opening poem (plays first, then floats away) -->
+        <div class="finale__poem" aria-hidden="true">
+          <span class="poem-line" style="--d:.15s">Every wish,</span>
+          <span class="poem-line" style="--d:.65s">every promise,</span>
+          <span class="poem-line" style="--d:1.15s">every dream,</span>
+          <span class="poem-line" style="--d:1.65s">every moment...</span>
+        </div>
+
+        <!-- Final message (reveals line by line) -->
+        <div class="finale__stack">
+          <p class="finale__lead" style="--d:0s">...and they all lead back to you.</p>
+          <h2 class="finale__title" id="finale-title" style="--d:.7s">You are my <span data-bind="year">2027</span>.</h2>
+          <p class="finale__love script gold-text" style="--d:1.3s">You are my love.</p>
+          <p class="finale__walk" style="--d:2.15s">Walking into <span data-bind="year">2027</span> by your side, <br>is the best thing on my list.</p>
+          <p class="finale__sign script gold-text" style="--d:2.65s" data-template="— {sender}">— Fav Person</p>
+        </div>
+      </div>
+
+      <footer class="site-footer">
+        <span>Made with love, for <span class="lower" data-bind="name">Mannat</span> · <span data-bind="year">2027</span></span>
+        <button class="footer-top" type="button" data-scroll="#hero" aria-label="Back to the beginning">
+          Read it again <svg class="icon" aria-hidden="true"><use href="#arrow-down"/></svg>
+        </button>
+      </footer>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
