@@ -43,7 +43,7 @@ const SETTINGS = {
      ======================================================================== */
 
   function applySettings() {
-    // simple text bindings: <span data-bind="name">Mannat</span>
+    // simple text bindings: <span data-bind="name">Yojana</span>
     $$("[data-bind]").forEach((el) => {
       const value = SETTINGS[el.dataset.bind];
       if (value !== undefined) el.textContent = value;

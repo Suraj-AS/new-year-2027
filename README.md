@@ -26,7 +26,7 @@ Open `script.js` — the first block looks like this:
 
 ```js
 const SETTINGS = {
-  name: "Mannat",            // her name  → appears as "Mannat" / "mannat"
+  name: "Yojana",            // her name  → appears as "Mannat" / "mannat"
   sender: "Fav Person",      // your name or nickname → "FROM FAV PERSON", "— Fav Person"
   year: "2027",              // the year you're welcoming
   prevYear: "2026",          // the year you're leaving behind
